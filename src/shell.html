@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoosePDF</title>
+<meta name="claude:search" content="MoosePDF is a browser-based PDF editor with a brown miniature schnauzer mascot named Moose. Open a PDF, edit existing text, fill and flatten forms, redact, highlight, sign, add notes, shapes and stamps, find and replace, merge, split, reorder, crop and resize pages, add headers, footers and watermarks, compress, add or remove passwords, run OCR and export to images, text or Word. It works like a lightweight Acrobat alternative with page thumbnails, menus, undo and autosave.">
+<link rel="icon" href="data:image/svg+xml,{{LOGO_URI}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><span class="logo">{{LOGO}}</span><h1>Moose<b>PDF</b></h1></span>
+  <span class="fwrap"><span id="fname">Loading…</span><span id="lock" class="chip" title="The password was removed. Saved copies open without a password.">Password removed</span></span>
+  <div class="mw"><button data-menu="mFile" aria-haspopup="true">File <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div class="mw"><button data-menu="mTools" aria-haspopup="true">Tools <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <button id="bSave" class="pri" title="Save (Ctrl+S)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Save</button>
+  <button id="bSaveAs" class="hide-s" title="Save as (Ctrl+Shift+S)">Save as…</button>
+  <span class="sep"></span>
+  <button id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button id="bRedo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button id="bFind" title="Find and replace (Ctrl+F)" aria-label="Find and replace"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg></button>
+  <span class="sep hide-s"></span>
+  <button id="bZout" class="hide-s" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+  <span class="zoomv hide-s" id="zoomv">100%</span>
+  <button id="bZin" class="hide-s" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+  <button id="bFit" class="hide-s" title="Fit width">Fit</button>
+  <input type="file" id="fOpen" accept="application/pdf,.pdf" hidden>
+  <input type="file" id="fAdd" accept="application/pdf,.pdf" hidden multiple>
+  <input type="file" id="fImg" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <input type="file" id="fSig" accept="image/png,image/jpeg,image/webp" hidden>
+</header>
+
+<div class="menu" id="mFile" role="menu" hidden>
+  <button data-act="open"><kbd>Ctrl O</kbd>Open…</button>
+  <button data-act="add">Add PDF pages (merge)…</button>
+  <hr>
+  <button data-act="save"><kbd>Ctrl S</kbd>Save</button>
+  <button data-act="saveas"><kbd>Ctrl ⇧ S</kbd>Save as…</button>
+  <button data-act="extract">Extract pages…</button>
+  <button data-act="split">Split into files…</button>
+  <hr>
+  <button data-act="compress">Compress…</button>
+  <button data-act="protect">Protect with password…</button>
+  <button data-act="info">Document info…</button>
+  <hr>
+  <button data-act="exportimg">Export pages as images…</button>
+  <button data-act="exporttxt">Export text (.txt)</button>
+  <button data-act="exportdocx">Export to Word (.docx)</button>
+  <hr>
+  <button data-act="getapp">Download MoosePDF for offline use</button>
+</div>
+<div class="menu" id="mTools" role="menu" hidden>
+  <button data-act="hf">Header, footer &amp; page numbers…</button>
+  <button data-act="wm">Watermark…</button>
+  <button data-act="pagesize">Page size…</button>
+  <hr>
+  <button data-act="forms">Form fields…</button>
+  <button data-act="ocr">Recognize text in scans (OCR)…</button>
+  <hr>
+  <button data-act="sigset">Set up my signature…</button>
+  <button data-act="shortcuts">Keyboard shortcuts</button>
+</div>
+<div class="menu" id="mShapes" role="menu" hidden>
+  <button data-shape="box">▭ Box</button>
+  <button data-shape="ellipse">◯ Circle / ellipse</button>
+  <button data-shape="line">╱ Line</button>
+  <button data-shape="arrow">➔ Arrow</button>
+  <button data-shape="check">✓ Checkmark</button>
+  <button data-shape="cross">✕ Cross</button>
+</div>
+<div class="menu" id="mStamp" role="menu" hidden>
+  <button data-stamp="APPROVED|#1f8a4c">APPROVED</button>
+  <button data-stamp="DRAFT|#c0392b">DRAFT</button>
+  <button data-stamp="CONFIDENTIAL|#c0392b">CONFIDENTIAL</button>
+  <button data-stamp="REVIEWED|#2563c9">REVIEWED</button>
+  <button data-stamp="PAID|#1f8a4c">PAID</button>
+  <button data-stamp="RECEIVED {date}|#2563c9">RECEIVED + today’s date</button>
+  <button data-stamp="{date}|#333333">Today’s date</button>
+  <button data-stamp="custom">Custom stamp…</button>
+</div>
+
+<div class="bar" id="tools" role="toolbar" aria-label="Tools">
+  <button class="tl" data-t="select" title="Select &amp; move (V)"><svg class="i" viewBox="0 0 24 24"><path d="m4 3 7 17 2-7 7-2z"/></svg>Select</button>
+  <button class="tl" data-t="edit" title="Edit existing text (E)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Edit text</button>
+  <button class="tl" data-t="text" title="Add text (T)"><svg class="i" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Add text</button>
+  <button class="tl" data-t="hl" title="Highlight (H)"><svg class="i" viewBox="0 0 24 24"><path d="m9 11 6-6 4 4-6 6z"/><path d="m9 11-4 4v3h6l2-3M3 21h18"/></svg>Highlight</button>
+  <button class="tl" data-t="white" title="Whiteout (W)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 15 8-6"/></svg>Whiteout</button>
+  <button class="tl" data-t="redact" title="Redact: permanently remove (R)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor"/></svg>Redact</button>
+  <button class="tl" data-t="ink" title="Draw (D)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s5-9 10-5"/></svg>Draw</button>
+  <button class="tl" id="bShapes" data-menu="mShapes" title="Shapes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span id="shapeLbl">Shapes</span><svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="tl" id="bStamp" data-menu="mStamp" title="Stamps"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6l-1 8h5v4H5v-4h5z"/><path d="M5 19h14"/></svg>Stamp<svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="tl" data-t="sig" id="bSig" title="Place my signature (S)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17c2-4 4-9 6-9s-1 9 1 9 3-6 5-6-1 5 1 5 3-2 5-3"/><path d="M3 21h18"/></svg>Sign</button>
+  <button class="tl" id="bImg" title="Insert image or logo"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>Image</button>
+  <button class="tl" data-t="note" title="Sticky note comment (N)"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/></svg>Note</button>
+  <span class="sep"></span>
+  <label>Font <select id="pFont"><option value="Helvetica">Helvetica</option><option value="Times">Times</option><option value="Courier">Courier</option></select></label>
+  <label>Size <input type="number" id="pSize" min="4" max="200" step="1" value="14"></label>
+  <button id="pBold" aria-pressed="false" title="Bold" aria-label="Bold"><b>B</b></button>
+  <label>Colour <input type="color" id="pColor" value="#000000"></label>
+  <label>Line <input type="number" id="pWidth" min="0.5" max="30" step="0.5" value="2"></label>
+  <button id="bDup" title="Duplicate (Ctrl+D)" aria-label="Duplicate selected"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></button>
+  <button id="bDel" title="Delete selected (Del)" aria-label="Delete selected"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  <span class="sep"></span>
+  <span class="lbl">Page</span>
+  <button id="bRotL" title="Rotate page left" aria-label="Rotate page left"><svg class="i" viewBox="0 0 24 24"><path d="M3 4v6h6"/><path d="M4 10a8 8 0 1 1 2 7"/></svg></button>
+  <button id="bRotR" title="Rotate page right" aria-label="Rotate page right"><svg class="i" viewBox="0 0 24 24"><path d="M21 4v6h-6"/><path d="M20 10a8 8 0 1 0-2 7"/></svg></button>
+  <button id="bUp" title="Move page up" aria-label="Move page up"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button id="bDown" title="Move page down" aria-label="Move page down"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+  <button id="bBlank" title="Insert blank page after this one"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M12 10v6M9 13h6"/></svg>Blank</button>
+  <button class="tl" data-t="crop" title="Crop this page (drag an area)"><svg class="i" viewBox="0 0 24 24"><path d="M6 2v16h16M2 6h16v16"/></svg>Crop</button>
+  <button id="bDelPage" title="Delete this page" aria-label="Delete page"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6"/></svg>Delete page</button>
+</div>
+
+<main>
+  <aside id="thumbs" aria-label="Pages"></aside>
+  <div id="view">
+    <div id="loading"><span class="logo big">{{LOGO}}</span><b id="loadMsg">Moose is fetching the PDF engine…</b><span class="prog"><i id="loadBar"></i></span></div>
+    <div id="pages"></div>
+  </div>
+  <section id="find" hidden aria-label="Find and replace">
+    <div class="fhead"><h2>Find &amp; replace</h2><button id="bFindX" aria-label="Close find">✕</button></div>
+    <input type="search" id="qFind" placeholder="Find in document" autocomplete="off">
+    <label class="ck"><input type="checkbox" id="qCase"> Match case</label>
+    <div class="frow"><span id="qCount">Type to search</span><span><button id="qPrev" aria-label="Previous match">↑</button><button id="qNext" aria-label="Next match">↓</button></span></div>
+    <input type="text" id="qRepl" placeholder="Replace with" autocomplete="off">
+    <div class="frow"><button id="qOne">Replace</button><button id="qAll" class="pri">Replace all</button></div>
+    <ol id="qList"></ol>
+  </section>
+</main>
+<div id="status"><span id="hint">Open a PDF, or drop one anywhere on this window.</span><span id="saved"></span><span id="pcount"></span></div>
+<div id="drop"><span class="logo big">{{LOGO}}</span>Drop your PDF and Moose will fetch it</div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><form method="dialog" id="dlgF">
+  <h2 id="dlgT"></h2>
+  <div id="dlgB"></div>
+  <div class="row"><button type="button" id="dlgX">Cancel</button><button class="pri" id="dlgOk">OK</button></div>
+</form></dialog>
+<dialog id="dlgPw"><form method="dialog" id="fPw">
+  <h2>This PDF is password protected</h2>
+  <label for="iPw" class="fl">Password for <span id="pwFile"></span></label>
+  <input type="password" id="iPw" autocomplete="off" spellcheck="false">
+  <p id="pwNote"></p>
+  <div class="row"><button type="button" id="bPwCancel">Cancel</button><button class="pri">Unlock</button></div>
+</form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+{{JS}}
+}
+</script>
+</body>
+</html>
