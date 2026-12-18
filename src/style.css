@@ -26,7 +26,7 @@ h1 b{color:var(--car)}
 .chip.on{display:inline}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 4px;flex:none}
 .lbl{color:var(--dim);font-size:13px;white-space:nowrap}
-.bar{display:flex;align-items:center;gap:3px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding:6px 12px;border-bottom:1px solid var(--line)}
 .bar>*{flex:none}
 .bar label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;white-space:nowrap}
 select,input[type=number],input[type=text],input[type=search],input[type=password],input[type=date],textarea{background:var(--bg2);border:1px solid var(--line);border-radius:9px;min-height:38px;padding:0 9px;font-size:16px}
@@ -39,6 +39,9 @@ input[type=color]{width:38px;height:38px;border:1px solid var(--line);border-rad
 .menu[hidden]{display:none}
 .menu button{justify-content:flex-start;width:100%;font-size:15px;border:0;border-radius:7px}
 .menu button:hover{background:var(--line)}
+.menu .mh{font-size:12px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:4px 10px 2px}
+.menu button[role=menuitemradio]::before{content:"";width:16px;flex:none;text-align:center;color:var(--car);font-weight:800}
+.menu button[aria-checked=true]::before{content:"✓"}
 .menu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
 kbd{order:2;margin-left:auto;font:12px "Nunito Sans",sans-serif;color:var(--dim);padding-left:16px}
 main{flex:1;display:flex;min-height:0;position:relative}
@@ -148,5 +151,18 @@ dialog p{color:var(--dim);margin:8px 0 0;font-size:14px}
 table.keys{width:100%;border-collapse:collapse;font-size:14px}
 table.keys td{padding:5px 4px;border-bottom:1px solid var(--line)}
 table.keys td:first-child{color:var(--car);white-space:nowrap;font-weight:800}
+/* toolbar looks: large (original), small (default), icon only, text only */
+:root:not([data-tb=large]) :is(header,.bar) button{min-height:32px;min-width:32px;padding:0 6px;gap:4px;border-radius:8px}
+:root:not([data-tb=large]) :is(header,.bar) :is(button,.tl){font-size:13px}
+:root:not([data-tb=large]) :is(header,.bar) svg.i{width:16px;height:16px}
+:root:not([data-tb=large]) :is(header,.bar) svg.i.s{width:12px;height:12px}
+:root:not([data-tb=large]) .bar :is(select,input[type=number]){min-height:32px;font-size:14px;padding:0 6px}
+:root:not([data-tb=large]) .bar input[type=number]{width:54px}
+:root:not([data-tb=large]) .bar input[type=color]{width:32px;height:32px}
+:root:not([data-tb=large]) .bar{padding:4px 8px;gap:1px}
+:root:not([data-tb=large]) header{padding:5px 10px}
+:root[data-tb=icon] :is(header,.bar) button:has(>svg.i:not(.s))>.tx{display:none}
+:root[data-tb=icon] :is(header,.bar) button{padding:0 6px}
+:root[data-tb=text] :is(header,.bar) button:has(>.tx)>svg.i:not(.s){display:none}
 @media(max-width:760px){aside{display:none}.hide-s{display:none}h1{font-size:20px}.logo{width:32px;height:32px}#find{position:absolute;inset:0 0 0 auto;width:min(320px,100%);z-index:6}}
 @media(prefers-reduced-motion:reduce){#toast,.prog i{transition:none}}

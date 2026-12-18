@@ -37,7 +37,7 @@ h1 b{color:var(--car)}
 .chip.on{display:inline}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 4px;flex:none}
 .lbl{color:var(--dim);font-size:13px;white-space:nowrap}
-.bar{display:flex;align-items:center;gap:3px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding:6px 12px;border-bottom:1px solid var(--line)}
 .bar>*{flex:none}
 .bar label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;white-space:nowrap}
 select,input[type=number],input[type=text],input[type=search],input[type=password],input[type=date],textarea{background:var(--bg2);border:1px solid var(--line);border-radius:9px;min-height:38px;padding:0 9px;font-size:16px}
@@ -50,6 +50,9 @@ input[type=color]{width:38px;height:38px;border:1px solid var(--line);border-rad
 .menu[hidden]{display:none}
 .menu button{justify-content:flex-start;width:100%;font-size:15px;border:0;border-radius:7px}
 .menu button:hover{background:var(--line)}
+.menu .mh{font-size:12px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:4px 10px 2px}
+.menu button[role=menuitemradio]::before{content:"";width:16px;flex:none;text-align:center;color:var(--car);font-weight:800}
+.menu button[aria-checked=true]::before{content:"✓"}
 .menu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
 kbd{order:2;margin-left:auto;font:12px "Nunito Sans",sans-serif;color:var(--dim);padding-left:16px}
 main{flex:1;display:flex;min-height:0;position:relative}
@@ -159,6 +162,19 @@ dialog p{color:var(--dim);margin:8px 0 0;font-size:14px}
 table.keys{width:100%;border-collapse:collapse;font-size:14px}
 table.keys td{padding:5px 4px;border-bottom:1px solid var(--line)}
 table.keys td:first-child{color:var(--car);white-space:nowrap;font-weight:800}
+/* toolbar looks: large (original), small (default), icon only, text only */
+:root:not([data-tb=large]) :is(header,.bar) button{min-height:32px;min-width:32px;padding:0 6px;gap:4px;border-radius:8px}
+:root:not([data-tb=large]) :is(header,.bar) :is(button,.tl){font-size:13px}
+:root:not([data-tb=large]) :is(header,.bar) svg.i{width:16px;height:16px}
+:root:not([data-tb=large]) :is(header,.bar) svg.i.s{width:12px;height:12px}
+:root:not([data-tb=large]) .bar :is(select,input[type=number]){min-height:32px;font-size:14px;padding:0 6px}
+:root:not([data-tb=large]) .bar input[type=number]{width:54px}
+:root:not([data-tb=large]) .bar input[type=color]{width:32px;height:32px}
+:root:not([data-tb=large]) .bar{padding:4px 8px;gap:1px}
+:root:not([data-tb=large]) header{padding:5px 10px}
+:root[data-tb=icon] :is(header,.bar) button:has(>svg.i:not(.s))>.tx{display:none}
+:root[data-tb=icon] :is(header,.bar) button{padding:0 6px}
+:root[data-tb=text] :is(header,.bar) button:has(>.tx)>svg.i:not(.s){display:none}
 @media(max-width:760px){aside{display:none}.hide-s{display:none}h1{font-size:20px}.logo{width:32px;height:32px}#find{position:absolute;inset:0 0 0 auto;width:min(320px,100%);z-index:6}}
 @media(prefers-reduced-motion:reduce){#toast,.prog i{transition:none}}
 
@@ -170,6 +186,7 @@ table.keys td:first-child{color:var(--car);white-space:nowrap;font-weight:800}
   <span class="fwrap"><span id="fname">Loading…</span><span id="lock" class="chip" title="The password was removed. Saved copies open without a password.">Password removed</span></span>
   <div class="mw"><button data-menu="mFile" aria-haspopup="true">File <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <div class="mw"><button data-menu="mTools" aria-haspopup="true">Tools <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div class="mw"><button data-menu="mView" aria-haspopup="true">View <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <button id="bSave" class="pri" title="Save (Ctrl+S)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Save</button>
   <button id="bSaveAs" class="hide-s" title="Save as (Ctrl+Shift+S)">Save as…</button>
   <span class="sep"></span>
@@ -218,6 +235,13 @@ table.keys td:first-child{color:var(--car);white-space:nowrap;font-weight:800}
   <button data-act="sigset">Set up my signature…</button>
   <button data-act="shortcuts">Keyboard shortcuts</button>
 </div>
+<div class="menu" id="mView" role="menu" hidden>
+  <span class="mh">Toolbar buttons</span>
+  <button role="menuitemradio" data-tb="large">Text and icons, large</button>
+  <button role="menuitemradio" data-tb="small">Text and icons, small</button>
+  <button role="menuitemradio" data-tb="icon">Icons only</button>
+  <button role="menuitemradio" data-tb="text">Text only</button>
+</div>
 <div class="menu" id="mShapes" role="menu" hidden>
   <button data-shape="box">▭ Box</button>
   <button data-shape="ellipse">◯ Circle / ellipse</button>
@@ -245,7 +269,7 @@ table.keys td:first-child{color:var(--car);white-space:nowrap;font-weight:800}
   <button class="tl" data-t="white" title="Whiteout (W)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 15 8-6"/></svg>Whiteout</button>
   <button class="tl" data-t="redact" title="Redact: permanently remove (R)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor"/></svg>Redact</button>
   <button class="tl" data-t="ink" title="Draw (D)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s5-9 10-5"/></svg>Draw</button>
-  <button class="tl" id="bShapes" data-menu="mShapes" title="Shapes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span id="shapeLbl">Shapes</span><svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="tl" id="bShapes" data-menu="mShapes" title="Shapes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span id="shapeLbl" class="tx">Shapes</span><svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="tl" id="bStamp" data-menu="mStamp" title="Stamps"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6l-1 8h5v4H5v-4h5z"/><path d="M5 19h14"/></svg>Stamp<svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="tl" data-t="sig" id="bSig" title="Place my signature (S)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17c2-4 4-9 6-9s-1 9 1 9 3-6 5-6-1 5 1 5 3-2 5-3"/><path d="M3 21h18"/></svg>Sign</button>
   <button class="tl" id="bImg" title="Insert image or logo"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>Image</button>
@@ -2204,6 +2228,25 @@ async function tryRecover(){
     return true;
   } catch (e) { restoring = false; busyEnd(); toast('Couldn\u2019t restore that session.', true); return false; }
 }
+
+// ================= toolbar look (View menu) =================
+// Wrap loose button text in <span class="tx"> so icons and words can be shown or hidden separately.
+document.querySelectorAll('header button, .bar button').forEach(b => {
+  [...b.childNodes].forEach(n => {
+    if (n.nodeType === 3 && n.textContent.trim()) { const s = document.createElement('span'); s.className = 'tx'; s.textContent = n.textContent.trim(); n.replaceWith(s); }
+  });
+  if (!b.getAttribute('aria-label') && b.querySelector('.tx') && b.querySelector('svg.i:not(.s)')) b.setAttribute('aria-label', b.querySelector('.tx').textContent);
+});
+const TB_STYLES = ['large', 'small', 'icon', 'text'];
+function setToolbarStyle(s){
+  if (!TB_STYLES.includes(s)) s = 'small';
+  document.documentElement.dataset.tb = s;
+  document.querySelectorAll('[data-tb]').forEach(b => { if (b !== document.documentElement) b.setAttribute('aria-checked', b.dataset.tb === s); });
+  try { localStorage.setItem('moosepdf.toolbar', s); } catch (e) {}
+}
+let tbSaved = null; try { tbSaved = localStorage.getItem('moosepdf.toolbar'); } catch (e) {}
+setToolbarStyle(tbSaved || 'small');
+$('mView').addEventListener('click', e => { const b = e.target.closest('[data-tb]'); if (!b) return; setToolbarStyle(b.dataset.tb); closeMenus(); dispatchEvent(new Event('resize')); });
 
 // ================= wiring & boot =================
 const ACTIONS = {
