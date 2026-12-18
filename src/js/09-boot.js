@@ -1,11 +1,11 @@
 // ================= wiring & boot =================
 const ACTIONS = {
-  open: pickOpen, add: () => $('fAdd').click(), save, saveas: saveAs, extract: extractPages, split: splitDoc,
+  open: pickOpen, convert: pickOpen, add: () => $('fAdd').click(), save, saveas: saveAs, extract: extractPages, split: splitDoc,
   compress, protect, info: docInfo, exportimg: exportImages, exporttxt: exportText, exportdocx: exportDocx, getapp: getApp,
   hf: headerFooter, wm: watermark, pagesize: pageSize, forms: formsDialog, ocr: runOcr, sigset: setupSignature, shortcuts
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; closeMenus(); commitEdit(); ACTIONS[b.dataset.act]?.(); });
-$('fOpen').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; };
+$('fOpen').onchange = e => { const f = [...e.target.files]; e.target.value = ''; openFiles(f); };
 $('fAdd').onchange = e => { const f = [...e.target.files]; e.target.value = ''; addFiles(f); };
 $('bSave').onclick = save; $('bSaveAs').onclick = saveAs;
 $('bUndo').onclick = undo; $('bRedo').onclick = redo;
@@ -18,13 +18,13 @@ addEventListener('dragleave', () => { if (--dc <= 0) { dc = 0; $('drop').classLi
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', async e => {
   e.preventDefault(); dc = 0; $('drop').classList.remove('on');
-  const fs = [...(e.dataTransfer?.files || [])].filter(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
-  if (!fs.length) { if (e.dataTransfer?.files?.length) toast('That isn\u2019t a PDF file.', true); return; }
+  const fs = sortFiles([...(e.dataTransfer?.files || [])]);
+  if (!fs.length) return;
   const fresh = !primary || (fileName === 'Welcome to MoosePDF.pdf' && !dirty);
-  if (fresh) { await openFile(fs[0]); if (fs.length > 1) addFiles(fs.slice(1)); return; }
-  const v = await modal('What should Moose do with it?', `<div class="opts"><label class="opt"><input type="radio" name="m" value="add" checked><span>Add its pages after page ${cur + 1}<small>Merges into the document you have open.</small></span></label><label class="opt"><input type="radio" name="m" value="open"><span>Open it instead<small>Closes the current document.</small></span></label></div>`, {ok: 'Go'});
+  if (fresh) return openFiles(fs);
+  const v = await modal('What should Moose do with it?', `<div class="opts"><label class="opt"><input type="radio" name="m" value="add" checked><span>Add its pages after page ${cur + 1}<small>Other files are converted to PDF first. Merges into the document you have open.</small></span></label><label class="opt"><input type="radio" name="m" value="open"><span>Open it instead<small>Closes the current document.</small></span></label></div>`, {ok: 'Go'});
   if (!v) return;
-  if (v.m === 'add') addFiles(fs); else { await openFile(fs[0]); if (fs.length > 1) addFiles(fs.slice(1)); }
+  if (v.m === 'add') addFiles(fs); else openFiles(fs);
 });
 
 // keyboard

@@ -106,12 +106,32 @@ async function openBytes(bytes, name, handle, restoring){
 }
 async function openFile(file, handle){
   if (!file) return;
+  return openFiles([file], handle);
+}
+// Open one file, or several: PDFs open as they are, other files (Word, Excel, images, text...) become a PDF.
+// Several images or documents chosen together become one PDF; extra PDFs are merged in after.
+async function openFiles(files, handle){
+  files = sortFiles(files); if (!files.length) return;
   if (dirty && !(await confirmDlg('Open another file?', 'Your unsaved changes to this document will be lost.'))) return;
-  await openBytes(new Uint8Array(await file.arrayBuffer()), file.name, handle);
+  const first = files[0];
+  if (isPdf(first)) {
+    if (!(await openBytes(new Uint8Array(await first.arrayBuffer()), first.name, handle))) return;
+    if (files.length > 1) await addFiles(files.slice(1));
+    return;
+  }
+  const conv = [], rest = [];
+  for (const f of files) (!isPdf(f) && !rest.length ? conv : rest).push(f);
+  const bytes = await convertToBytes(conv); if (!bytes) return;
+  if (!(await openBytes(bytes, asPdfName(first.name)))) return;
+  setDirty(true);   // it's a new PDF that hasn't been saved yet
+  hint('Converted to PDF. Edit it like any other PDF, then Save to keep it.');
+  toast(conv.length > 1 ? `Moose combined ${conv.length} files into one PDF. Save to keep it.` : `Moose turned ${first.name} into a PDF. Save to keep it.`);
+  if (rest.length) await addFiles(rest);
 }
 async function pickOpen(){
   if (window.showOpenFilePicker && window.self === window.top) {
-    try { const [h] = await showOpenFilePicker({types: [{description: 'PDF', accept: {'application/pdf': ['.pdf']}}]}); return openFile(await h.getFile(), h); }
+    try { const hs = await showOpenFilePicker({multiple: true, types: PICK_TYPES}); const fs = await Promise.all(hs.map(h => h.getFile()));
+      return fs.length === 1 && isPdf(fs[0]) ? openFiles(fs, hs[0]) : openFiles(fs); }
     catch (e) { if (e.name === 'AbortError') return; }
   }
   $('fOpen').click();
@@ -119,9 +139,12 @@ async function pickOpen(){
 // Merge: insert every page of other PDFs after the current page
 async function addFiles(files){
   if (stillLocked) return toast(NEEDS_APP, true);
+  files = sortFiles(files);
   let at = cur + 1, added = 0;
   for (const f of files) {
-    const sid = await loadSource(new Uint8Array(await f.arrayBuffer()), f.name, false); if (!sid) continue;
+    let bytes = isPdf(f) ? new Uint8Array(await f.arrayBuffer()) : await convertToBytes([f]);
+    if (!bytes) continue;
+    const sid = await loadSource(bytes, isPdf(f) ? f.name : asPdfName(f.name), false); if (!sid) continue;
     const list = await sourcePages(sid);
     if (!added) pushUndo();
     pages.splice(at, 0, ...list); at += list.length; added += list.length;

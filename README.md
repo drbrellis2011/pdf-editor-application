@@ -3,7 +3,7 @@
 <h1 align="center">MoosePDF</h1>
 
 <p align="center"><b>A friendly, free PDF editor that runs right in your browser.</b><br>
-Edit text, fill forms, sign, redact, merge, OCR and remove passwords, all without uploading your files anywhere. 🐾</p>
+Edit text, fill forms, sign, redact, merge, OCR, remove passwords and turn Word docs, spreadsheets and photos into PDFs, all without uploading your files anywhere. 🐾</p>
 
 ---
 
@@ -25,6 +25,13 @@ Three big reasons to give it a try:
 The first time you open it, you'll see a sample flyer and RSVP form. Practice on those before you touch your own files!
 
 ## What it can do
+
+**Convert to PDF**
+- **Open a Word doc (.docx) and it becomes a PDF.** Headings, bold and italics, lists, tables, pictures and page breaks come along for the ride.
+- **Excel, CSV and OpenDocument spreadsheets** turn into neat, bordered tables, one section per sheet.
+- **Photos and images** (JPG, PNG, WebP, GIF, BMP, SVG) land one per page. Pick a handful at once and you get a single PDF.
+- **Text files and web pages** convert too.
+- The result is real, searchable text, so you can **Edit text**, find and replace, or sign it right away. Use **File › Convert Word, Excel, images… to PDF**, or just drop the file on the window.
 
 **Edit and mark up**
 - **Edit text:** click any line and retype it. MoosePDF matches the original font whenever it can.
@@ -57,6 +64,8 @@ The first time you open it, you'll see a sample flyer and RSVP form. Practice on
 
 - **Some features need the downloaded file or the GitHub Pages version.** Password removal and protection, deep compression and OCR load extra tools from the web. They don't work inside a locked-down preview such as a Claude artifact.
 - **Redacted pages turn into images.** That's how the hidden text truly disappears. An invisible text layer keeps the rest of the page searchable.
+- **Converting is about the words, not a perfect copy of the layout.** Word files use Helvetica, Times or Courier in place of their original fonts, and headers, footers, text boxes and charts are left out. Letters outside Western European alphabets show up as a question mark.
+- **Slide decks and older formats** (.pptx, .doc, .rtf, .odt) don't convert yet. Save them as PDF or .docx from PowerPoint, Word or Google, then open that here.
 - **Word export keeps your words and headings but simplifies the layout.** Think editable draft, not pixel-perfect copy.
 
 ## For tinkerers
@@ -69,7 +78,7 @@ python3 build.py
 
 That writes `dist/MoosePDF.html` and `index.html`. No npm, no frameworks, no build headaches.
 
-MoosePDF stands on the shoulders of some great open-source projects: [pdf.js](https://github.com/mozilla/pdf.js), [pdf-lib](https://github.com/Hopding/pdf-lib), [Tesseract.js](https://github.com/naptha/tesseract.js), [qpdf](https://github.com/qpdf/qpdf) (via WebAssembly) and [JSZip](https://github.com/Stuk/jszip).
+MoosePDF stands on the shoulders of some great open-source projects: [pdf.js](https://github.com/mozilla/pdf.js), [pdf-lib](https://github.com/Hopding/pdf-lib), [Tesseract.js](https://github.com/naptha/tesseract.js), [qpdf](https://github.com/qpdf/qpdf) (via WebAssembly), [JSZip](https://github.com/Stuk/jszip), [Mammoth](https://github.com/mwilliamson/mammoth.js) (Word files) and [SheetJS](https://sheetjs.com) (spreadsheets).
 
 ## Say hello
 
