@@ -1,4 +1,4 @@
-<p align="center"><img src="src/logo.svg" width="110" alt="MoosePDF mascot, a brown miniature schnauzer"></p>
+<p align="center"><img src="assets/moosepdf-badge.png" width="160" alt="MoosePDF badge: a brown miniature schnauzer in a green circle"></p>
 
 <h1 align="center">MoosePDF</h1>
 
