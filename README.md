@@ -27,7 +27,7 @@ The first time you open it, you'll see a sample flyer and RSVP form. Practice on
 ## What it can do
 
 **Convert to PDF**
-- **Open a Word doc (.docx) and it becomes a PDF.** Headings, bold and italics, lists, tables, pictures and page breaks come along for the ride.
+- **Open a Word doc (.docx) and it becomes a PDF that looks like Word.** Fonts, sizes, colours, centring, spacing, borders, headings, lists, tables, pictures, page size, margins, headers and footers all come along for the ride.
 - **Excel, CSV and OpenDocument spreadsheets** turn into neat, bordered tables, one section per sheet.
 - **Photos and images** (JPG, PNG, WebP, GIF, BMP, SVG) land one per page. Pick a handful at once and you get a single PDF.
 - **Text files and web pages** convert too.
@@ -64,7 +64,7 @@ The first time you open it, you'll see a sample flyer and RSVP form. Practice on
 
 - **Some features need the downloaded file or the GitHub Pages version.** Password removal and protection, deep compression and OCR load extra tools from the web. They don't work inside a locked-down preview such as a Claude artifact.
 - **Redacted pages turn into images.** That's how the hidden text truly disappears. An invisible text layer keeps the rest of the page searchable.
-- **Converting is about the words, not a perfect copy of the layout.** Word files use Helvetica, Times or Courier in place of their original fonts, and headers, footers, text boxes and charts are left out. Letters outside Western European alphabets show up as a question mark.
+- **Word fonts:** Calibri and Cambria are swapped for free look-alikes (Carlito and Caladea) that have the exact same letter widths, so lines break where Word breaks them. Other fonts, such as Aptos, become Arial, Times New Roman or Courier New, so a line or two may wrap a little differently. Text boxes and charts are left out.
 - **Slide decks and older formats** (.pptx, .doc, .rtf, .odt) don't convert yet. Save them as PDF or .docx from PowerPoint, Word or Google, then open that here.
 - **Word export keeps your words and headings but simplifies the layout.** Think editable draft, not pixel-perfect copy.
 
