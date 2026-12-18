@@ -18,6 +18,7 @@
   <span class="fwrap"><span id="fname">Loading…</span><span id="lock" class="chip" title="The password was removed. Saved copies open without a password.">Password removed</span></span>
   <div class="mw"><button data-menu="mFile" aria-haspopup="true">File <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <div class="mw"><button data-menu="mTools" aria-haspopup="true">Tools <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div class="mw"><button data-menu="mView" aria-haspopup="true">View <svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <button id="bSave" class="pri" title="Save (Ctrl+S)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>Save</button>
   <button id="bSaveAs" class="hide-s" title="Save as (Ctrl+Shift+S)">Save as…</button>
   <span class="sep"></span>
@@ -66,6 +67,13 @@
   <button data-act="sigset">Set up my signature…</button>
   <button data-act="shortcuts">Keyboard shortcuts</button>
 </div>
+<div class="menu" id="mView" role="menu" hidden>
+  <span class="mh">Toolbar buttons</span>
+  <button role="menuitemradio" data-tb="large">Text and icons, large</button>
+  <button role="menuitemradio" data-tb="small">Text and icons, small</button>
+  <button role="menuitemradio" data-tb="icon">Icons only</button>
+  <button role="menuitemradio" data-tb="text">Text only</button>
+</div>
 <div class="menu" id="mShapes" role="menu" hidden>
   <button data-shape="box">▭ Box</button>
   <button data-shape="ellipse">◯ Circle / ellipse</button>
@@ -93,7 +101,7 @@
   <button class="tl" data-t="white" title="Whiteout (W)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 15 8-6"/></svg>Whiteout</button>
   <button class="tl" data-t="redact" title="Redact: permanently remove (R)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor"/></svg>Redact</button>
   <button class="tl" data-t="ink" title="Draw (D)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17c3-6 5 2 8-3s5-9 10-5"/></svg>Draw</button>
-  <button class="tl" id="bShapes" data-menu="mShapes" title="Shapes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span id="shapeLbl">Shapes</span><svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="tl" id="bShapes" data-menu="mShapes" title="Shapes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16.5" cy="16.5" r="4.5"/></svg><span id="shapeLbl" class="tx">Shapes</span><svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="tl" id="bStamp" data-menu="mStamp" title="Stamps"><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6l-1 8h5v4H5v-4h5z"/><path d="M5 19h14"/></svg>Stamp<svg class="i s" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="tl" data-t="sig" id="bSig" title="Place my signature (S)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17c2-4 4-9 6-9s-1 9 1 9 3-6 5-6-1 5 1 5 3-2 5-3"/><path d="M3 21h18"/></svg>Sign</button>
   <button class="tl" id="bImg" title="Insert image or logo"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>Image</button>
