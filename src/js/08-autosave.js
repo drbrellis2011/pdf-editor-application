@@ -39,7 +39,7 @@ async function tryRecover(){
   if (!s || !s.dirty || !s.sids?.length) return false;
   const when = new Date(s.savedAt).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'});
   busyEnd();
-  const ok = await modal('Pick up where you left off?', `<div style="display:flex;gap:14px;align-items:center"><span class="logo" style="width:64px;height:64px">${$('loading').querySelector('.logo').innerHTML}</span><p style="margin:0">Moose kept your unsaved work on <b>${esc(s.fileName)}</b> from ${esc(when)}.</p></div>`, {ok: 'Restore my work', cancel: 'Start fresh'});
+  const ok = await modal('Pick up where you left off?', `<div style="display:flex;gap:14px;align-items:center"><span class="logo" style="width:64px;height:64px" aria-hidden="true"></span><p style="margin:0">Moose kept your unsaved work on <b>${esc(s.fileName)}</b> from ${esc(when)}.</p></div>`, {ok: 'Restore my work', cancel: 'Start fresh'});
   if (!ok) { await kvPut('session', {...s, dirty: false}); return false; }
   restoring = true;
   try {
