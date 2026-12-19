@@ -22,7 +22,7 @@ Three big reasons to give it a try:
 - **Use it online:** open `index.html` through this repo's GitHub Pages site (if it's turned on).
 - **Use it offline:** download [`dist/MoosePDF.html`](dist/MoosePDF.html) and open it in Chrome or Edge.
 
-The first time you open it, you'll see a sample flyer and RSVP form. Practice on those before you touch your own files!
+The first time you open it, MoosePDF shows a six-page quick-start guide. It walks through every feature, has spots to practise each tool and ends with a real practice form. Mark it up all you like before you touch your own files!
 
 ## What it can do
 
